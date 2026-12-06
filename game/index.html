@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grandma's Attic — a point and click game</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; background: #14100c; min-height: 100%;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  body {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 18px 12px 26px; box-sizing: border-box;
+  }
+  canvas {
+    display: block; width: min(1280px, 96vw); height: auto;
+    border-radius: 6px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.65);
+    background: #22343b;
+  }
+  .help {
+    color: #d9c9a3; font-size: 14px; line-height: 1.5; text-align: center;
+    max-width: 860px; margin: 0;
+  }
+  .help b { color: #ffd678; font-weight: 700; }
+  /* Bare mode (?bare=1): just the canvas, edge to edge, for screenshots. */
+  body.bare { padding: 0; gap: 0; }
+  body.bare .help { display: none; }
+  body.bare canvas { width: 1280px; border-radius: 0; box-shadow: none; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<p class="help">
+  <b>Grandma's Attic.</b> Maghrib is almost here — find Grandma's ring before dark!
+  Click a hotspot to look at it. Click an item in your satchel (or press <b>1–4</b>),
+  then click a hotspot to use it there. <b>Esc</b> puts an item away.
+</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
