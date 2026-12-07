@@ -583,6 +583,18 @@ function drawAira(ctx, p, state, t) {
   ctx.fillStyle = cardi;
   ctx.beginPath(); ctx.moveTo(-27, -152); ctx.lineTo(-12, -152); ctx.lineTo(-16, -88); ctx.lineTo(-30, -88); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(27, -152); ctx.lineTo(12, -152); ctx.lineTo(16, -88); ctx.lineTo(30, -88); ctx.closePath(); ctx.fill();
+  // Arms thrown up in joy the moment the ring is found — the ending beat.
+  // Driven only by the existing ringFound flag: no new state, no new path.
+  if (state.ringFound) {
+    const sleeve = ctx.createLinearGradient(-44, -192, 44, -140);
+    sleeve.addColorStop(0, '#b45a34'); sleeve.addColorStop(1, '#7a3b22');
+    ctx.strokeStyle = sleeve; ctx.lineWidth = 11; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-24, -146); ctx.quadraticCurveTo(-38, -168, -44, -188); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(24, -146); ctx.quadraticCurveTo(38, -168, 44, -188); ctx.stroke();
+    ctx.fillStyle = '#f2c9a0';
+    ctx.beginPath(); ctx.arc(-44, -192, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(44, -192, 6, 0, Math.PI * 2); ctx.fill();
+  }
   // Diagonal satchel strap.
   ctx.strokeStyle = '#5a3a1e'; ctx.lineWidth = 6;
   ctx.beginPath(); ctx.moveTo(-24, -150); ctx.lineTo(22, -96); ctx.stroke();
@@ -674,7 +686,7 @@ function drawMotes(ctx, t) {
 }
 
 // ---- Layer 11: hotspot pill labels -------------------------------------------
-function drawLabels(ctx, hover) {
+function drawLabels(ctx, state, hover) {
   ctx.save();
   ctx.font = '600 14px Georgia, serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -686,7 +698,8 @@ function drawLabels(ctx, hover) {
   for (const [key, x, y] of spots) {
     const h = HOTSPOTS[key];
     const isHover = hover === key;
-    const label = isHover ? h.hint : h.label;
+    let label = isHover ? h.hint : h.label;
+    if (key === 'trunk' && state.trunkOpened) label = isHover ? h.hintOpen : h.labelOpen;
     const w = ctx.measureText(label).width + 26;
     ctx.globalAlpha = isHover ? 0.98 : 0.74;
     ctx.fillStyle = 'rgba(12,22,28,0.82)';
@@ -886,7 +899,7 @@ export function render(ctx, state, ui, t) {
   drawAira(ctx, p, state, t);
   drawGodRays(ctx, p, t);
   drawMotes(ctx, t);
-  drawLabels(ctx, ui.hover);
+  drawLabels(ctx, state, ui.hover);
   drawVignette(ctx, p);
   drawEndingSparkle(ctx, state, t);
   drawHUD(ctx, p, state, ui.hover);

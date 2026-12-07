@@ -50,7 +50,6 @@ export function selectItem(state, id) {
   state.selected = state.selected === id ? null : id;
   if (state.selected === id) {
     if (id === 'duster') state.dialogue = LINES.selectDuster;
-    else if (id === 'photo') state.dialogue = LINES.selectPhoto;
     else if (id === 'key') state.dialogue = LINES.selectKey;
     else if (id === 'chart') state.dialogue = LINES.selectChart;
   } else {

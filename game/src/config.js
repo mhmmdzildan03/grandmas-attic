@@ -16,7 +16,7 @@ export const NEST = { x: 682, y: 295, r: 26 };
 // Hotspot anchor points (centres) and hit radii.
 export const HOTSPOTS = {
   gramophone: { x: 290, y: 400, r: 105, label: 'Gramophone', hint: 'Dusty old gramophone' },
-  trunk: { x: 590, y: 472, r: 105, label: 'Locked Trunk', hint: 'A locked trunk' },
+  trunk: { x: 590, y: 472, r: 105, label: 'Locked Trunk', hint: 'A locked trunk', labelOpen: 'Open Trunk', hintOpen: 'An open trunk' },
   telescope: { x: 946, y: 372, r: 105, label: 'Telescope', hint: 'Brass telescope' },
   window: { x: 640, y: 225, r: 98, label: 'Round Window', hint: "The round window" },
 };
@@ -85,7 +85,6 @@ export const LINES = {
   windowNest: 'There it is — Grandma’s ring, tucked into the magpie’s nest, catching the last light!',
   ending: 'I found it! Grandma’s wedding ring — the last point of light as maghrib falls. She’ll be so happy.',
   selectDuster: 'Feather duster — ready. What needs sweeping?',
-  selectPhoto: 'Grandma’s old photo. I wonder what the note on the back says…',
   selectKey: 'Brass key — ready. What does it unlock?',
   selectChart: 'Star chart — ready. The telescope will know where to aim.',
   idle: 'Somewhere in this attic is Grandma’s ring. The gramophone, the trunk, the telescope…',

@@ -76,5 +76,4 @@ if (ui.frozen) {
   requestAnimationFrame(frame);
 }
 
-// Expose the live state for play-testing and debugging.
-window.__aira = { state, ui };
+
